@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Moderator Tool</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            background: #0d1117;
+            color: #c9d1d9;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        h1 {
+            color: #58a6ff;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .box {
+            background: #161b22;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 420px;
+            width: 100%;
+            margin: 20px auto;
+            border: 1px solid #30363d;
+            box-sizing: border-box;
+        }
+        input, button {
+            width: 90%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: none;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        input {
+            background: #0b0f13;
+            color: #c9d1d9;
+            border: 1px solid #30363d;
+        }
+        button {
+            background: #238636;
+            color: #fff;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #2ea043;
+        }
+        .small {
+            font-size: 13px;
+            color: #8b949e;
+            margin-top: 8px;
+        }
+        footer {
+            margin-top: 30px;
+            color: #6e7681;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Moderator Panel</h1>
+
+    <div class="box">
+        <h3>Enter Username</h3>
+        <input id="username" type="text" placeholder="Enter Username">
+        <button id="submitBtn">Submit</button>
+        <div class="small" id="msg"></div>
+    </div>
+
+    <footer>Built with GitHub Pages • Simple static demo</footer>
+
+    <script>
+        document.getElementById('submitBtn').addEventListener('click', function(){
+            var u = document.getElementById('username').value.trim();
+            var msg = document.getElementById('msg');
+            if(!u) {
+                msg.textContent = 'Please enter a username.';
+                msg.style.color = '#ffb86b';
+                return;
+            }
+            msg.textContent = 'Submitted: ' + u;
+            msg.style.color = '#8ef5a1';
+            // This is a static demo. You can add real functionality later.
+        });
+    </script>
+
+</body>
+</html>
